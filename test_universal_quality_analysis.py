@@ -138,6 +138,14 @@ _L10N = {
                         "it": "   ❌ {n} traduzione/i citano un'etichetta della lingua sorgente senza tradurla:"},
     "quoted_ok":      {"en": "   🟢 every label quoted inside a translation is itself translated",
                         "it": "   🟢 ogni etichetta citata dentro una traduzione e' a sua volta tradotta"},
+    "an_logs":        {"en": "📜 LOG MESSAGES (text the user reads in a log file or a log tab)...",
+                        "it": "📜 MESSAGGI DEL REGISTRO (testo che l'utente legge in un file di registro o in una scheda)..."},
+    "logs_off":       {"en": "   ℹ️ not configured — list the logging methods whose messages the user reads in \"log_calls\" (.i18n-quality.json) to report their untranslated messages",
+                        "it": "   ℹ️ non configurato — elenca in \"log_calls\" (.i18n-quality.json) i metodi del registro i cui messaggi legge l'utente, per riportare quelli non tradotti"},
+    "logs_bad":       {"en": "   🟡 {n} log message(s) written without a translation call (reported, not blocking):",
+                        "it": "   🟡 {n} messaggio/i del registro scritti senza chiamata di traduzione (riportati, non bloccanti):"},
+    "logs_ok":        {"en": "   🟢 every log message of {calls} goes through a translation call",
+                        "it": "   🟢 ogni messaggio del registro di {calls} passa da una chiamata di traduzione"},
     "an_data":        {"en": "📚 TEXTS KEPT IN DATA FILES (prose the code never sees)...",
                         "it": "📚 TESTI NEI FILE DI DATI (prosa che il codice non vede)..."},
     "data_off":       {"en": "   ℹ️ not configured — declare \"data_texts\" in .i18n-quality.json to check prose kept in data files",
@@ -148,14 +156,32 @@ _L10N = {
                         "it": "   🟢 ogni testo controllato nei file di dati e' nel catalogo ({n} controllati)"},
     "fail_quoted":    {"en": "{n} translation(s) quote a source-language label without translating it: {items}",
                         "it": "{n} traduzione/i citano un'etichetta della lingua sorgente senza tradurla: {items}"},
+    "an_terms":       {"en": "🔤 ONE TERM, ONE TRANSLATION (a label and the sentences built on it)...",
+                        "it": "🔤 UN TERMINE, UNA TRADUZIONE (un'etichetta e le frasi costruite su di lei)..."},
+    "terms_bad":      {"en": "   ❌ {n} sentence(s) built on a label translate that label differently from the label itself:",
+                        "it": "   ❌ {n} frase/i costruite su un'etichetta la traducono diversamente dall'etichetta stessa:"},
+    "terms_ok":       {"en": "   🟢 every label keeps its translation in the sentences built on it ({n} checked)",
+                        "it": "   🟢 ogni etichetta tiene la sua traduzione nelle frasi costruite su di lei ({n} controllate)"},
+    "fail_terms":     {"en": "{n} sentence(s) translate a label differently from the label itself: {items}",
+                        "it": "{n} frase/i traducono un'etichetta diversamente dall'etichetta stessa: {items}"},
     "fail_data":      {"en": "{n} text(s) in data files missing from the catalogue: {items}",
                         "it": "{n} testo/i nei file di dati mancanti dal catalogo: {items}"},
     "cat_quoted":     {"en": "Source labels quoted untranslated", "it": "Etichette sorgente citate non tradotte"},
+    "cat_terms":      {"en": "One term, two translations", "it": "Un termine, due traduzioni"},
     "cat_data":       {"en": "Data texts not in the catalogue", "it": "Testi dei dati fuori dal catalogo"},
+    "cat_logs":       {"en": "Untranslated log messages", "it": "Messaggi del registro non tradotti"},
     "r_quoted_h":     {"en": "## 🧾 Source labels quoted inside translations\n> The translation is in the right language, but a label it mentions is still written in the source language — the sentence reads half-translated.\n\n",
                         "it": "## 🧾 Etichette sorgente citate dentro le traduzioni\n> La traduzione e' nella lingua giusta, ma un'etichetta che nomina e' rimasta nella lingua sorgente — la frase si legge tradotta a meta'.\n\n"},
     "r_quoted_line":  {"en": "- `{lang}` — «{frag}» should read «{expected}»  (in: `{key}`)\n",
                         "it": "- `{lang}` — «{frag}» dovrebbe essere «{expected}»  (in: `{key}`)\n"},
+    "r_terms_h":      {"en": "## 🔤 One term, two translations\n> A label and a sentence built on it (the label followed by its values: `Stop {reason}`) translate the label with different words, so the same thing is called two ways on screen — a list says \"stop\" and the line describing it says \"return\".\n\n",
+                        "it": "## 🔤 Un termine, due traduzioni\n> Un'etichetta e una frase costruita su di lei (l'etichetta seguita dai suoi valori: `Interrompi {motivo}`) traducono l'etichetta con parole diverse, e la stessa cosa si chiama in due modi sullo schermo — un elenco dice \"stop\" e la riga che la descrive \"return\".\n\n"},
+    "r_terms_line":   {"en": "- `{lang}` — «{term}» is «{expected}», but in `{key}` it reads «{found}»\n",
+                        "it": "- `{lang}` — «{term}» e' «{expected}», ma in `{key}` si legge «{found}»\n"},
+    "r_logs_h":       {"en": "## 📜 Untranslated log messages\n> Messages of the logging calls listed in `log_calls`: the user reads them (a log file, a log tab), so they are interface text. Reported, never blocking.\n\n",
+                        "it": "## 📜 Messaggi del registro non tradotti\n> Messaggi delle chiamate al registro elencate in `log_calls`: l'utente li legge (un file di registro, una scheda), quindi sono testo dell'interfaccia. Riportati, mai bloccanti.\n\n"},
+    "r_logs_line":    {"en": "- [ ] [{file}:{line}]({link}#L{line}) `{call}`: `{text}`\n",
+                        "it": "- [ ] [{file}:{line}]({link}#L{line}) `{call}`: `{text}`\n"},
     "r_data_h":       {"en": "## 📚 Data texts not in the catalogue\n> Prose stored in data files (notes, descriptions): shown as written, so without an entry it stays in the source language.\n\n",
                         "it": "## 📚 Testi dei dati fuori dal catalogo\n> Prosa conservata in file di dati (note, descrizioni): si mostra com'e' scritta, quindi senza una voce resta nella lingua sorgente.\n\n"},
     "r_data_line":    {"en": "- [ ] `{file}` at `{path}`: `{text}`\n",
@@ -307,6 +333,10 @@ _L10N = {
                         "it": "   📝 {file} non esisteva — scritto con i valori che "
                              "l'analizzatore già usa, quindi non cambia nulla "
                              "finché non lo modifichi. Cancellarlo va bene."},
+    "cfg_completed":  {"en": "   📝 {file}: added the options it lacked ({keys}), with the values the analyzer "
+                             "already uses — nothing else in it was changed.",
+                        "it": "   📝 {file}: aggiunte le voci che mancavano ({keys}), con i valori che l'analizzatore "
+                              "già usa — il resto non è stato toccato."},
     "cfg_uncreatable": {"en": "   ℹ️ {file} is absent and could not be created "
                               "({err}) — built-in defaults only",
                         "it": "   ℹ️ {file} assente e non creabile ({err}) — "
@@ -2094,6 +2124,17 @@ def _config_template() -> dict:
             "house widgets here so the high-severity tier keeps working for them."),
         "ui_functions": [],
 
+        "_log_calls": (
+            "Logging methods whose messages the USER reads - a log file the "
+            "program shows, a log tab, a log written next to the documents. "
+            "Logging calls are ignored by default, as text for developers; "
+            "list here the levels that reach the user (for example info, "
+            "warning, error, exception, critical) and a message written in "
+            "them without a translation call is reported in its own section. "
+            "Informational: never blocking, never counted in the budgets. "
+            "Empty: logging calls are not looked at."),
+        "log_calls": [],
+
         "_translation_kwargs": (
             "Keyword-argument names that carry the KEY when a translation call "
             "is written t(key='nav.home') rather than t('nav.home'). Always "
@@ -2199,6 +2240,71 @@ def _ensure_config_template() -> None:
     if not (PROJECT_ROOT / PROJECT_VOCAB_FILE).exists():
         _config_state["found"] = False
         _write_config_template()
+    else:
+        _complete_config()
+
+
+def _completed_config_text(text: str) -> Optional[str]:
+    """*text* (a configuration file) with the options of the template it lacks added at the end, each with its
+    documentation key and the value the analyzer already uses; None if nothing is missing or the text is not a JSON
+    object. Everything already written stays as it was - lines, order, comments, spacing: the new entries are
+    appended before the closing brace, never merged by rewriting the file, so a project's own layout survives.
+
+    A documentation key on its own is not a reason to write: a project that deleted the comments keeps them deleted.
+    """
+    try:
+        data = json.loads(text)
+    except Exception:                                       # noqa: BLE001
+        return None
+    if not isinstance(data, dict):
+        return None
+    template = _config_template()
+    options = [k for k in template if not k.startswith("_") and k not in data]
+    if not options:
+        return None
+    closing = text.rstrip().rfind("}")
+    if closing < 0:
+        return None
+    head = text[:closing].rstrip()
+    newline = "\r\n" if "\r\n" in text else "\n"
+    groups = []
+    for key in options:
+        doc = "_" + key
+        lines = []
+        if doc in template and doc not in data:
+            lines.append(f"  {json.dumps(doc)}: {json.dumps(template[doc], ensure_ascii=False)}")
+        lines.append(f"  {json.dumps(key)}: {json.dumps(template[key], ensure_ascii=False)}")
+        groups.append(("," + newline).join(lines))
+    separator = "" if head.endswith("{") else ","
+    # (each option with its documentation key, set apart from the others by a blank line: the way people who keep the file by hand write it)
+    completed = head + separator + newline + newline + ("," + newline + newline).join(groups) + newline + "}" + newline
+    try:
+        json.loads(completed)
+    except Exception:                                       # noqa: BLE001
+        return None
+    return completed
+
+
+def _complete_config() -> None:
+    """The project's configuration gets the options a newer analyzer added and it lacks (`_completed_config_text`),
+    so they are discoverable where the project keeps its settings. Never fails the run: a file that cannot be read,
+    or written, is left alone."""
+    path = PROJECT_ROOT / PROJECT_VOCAB_FILE
+    global _project_config_cache
+    try:
+        raw = path.read_bytes()
+        bom = raw.startswith(b"\xef\xbb\xbf")
+        text = raw.decode("utf-8-sig")
+        completed = _completed_config_text(text)
+        if completed is None:
+            return
+        path.write_bytes((b"\xef\xbb\xbf" if bom else b"") + completed.encode("utf-8"))
+        _project_config_cache = None
+        _dir_config_cache.clear()
+        added = [k for k in json.loads(completed) if not k.startswith("_") and k not in json.loads(text)]
+        print(L("cfg_completed", file=PROJECT_VOCAB_FILE, keys=", ".join(added)))
+    except Exception as exc:                                # noqa: BLE001
+        _config_state["error"] = str(exc)
 
 
 #: Directory whose configuration is in force, or None for the root's.
@@ -2351,6 +2457,11 @@ def _project_config() -> dict:
             data = {}
         _project_config_cache = data
     return _project_config_cache
+
+
+def _log_calls() -> Set[str]:
+    """The logging methods whose messages the user reads (``log_calls``): empty unless the project says so."""
+    return _project_config_list("log_calls")
 
 
 def _project_config_list(key: str) -> Set[str]:
@@ -3067,6 +3178,8 @@ class PythonCodeAnalyzer(ast.NodeVisitor):
         self.hardcoded_strings: Set[Tuple[int, int, str]] = set()   # general context
         self.ui_context_strings: Set[Tuple[int, int, str]] = set()  # UI widget context
         self.func_arg_strings: Set[Tuple[int, int, str]] = set()    # unknown function arg context
+        # (line, col, text, method) of the message of a logging call listed in ``log_calls``
+        self.log_strings: Set[Tuple[int, int, str, str]] = set()
         self.raise_positions: Set[Tuple[int, int]] = set()          # inside a raise
         self.fragment_positions: Set[Tuple[int, int]] = set()       # a static piece of an f-string
         self.glue_quote_positions: Set[Tuple[int, int]] = set()     # ... of one that is not a sentence as a whole
@@ -3197,6 +3310,15 @@ class PythonCodeAnalyzer(ast.NodeVisitor):
             # Still recurse for nested t() calls
             self._visit_calls_only(node)
             return
+
+        # ── Log messages the user reads (``log_calls``): reported apart, never as UI text ──
+        if is_method and func_name and func_name.lower() in _log_calls() and node.args:
+            first = node.args[0]
+            if isinstance(first, ast.Constant) and isinstance(first.value, str):
+                self.log_strings.add((*self._pos(first, node.lineno), first.value, func_name))
+            elif isinstance(first, ast.JoinedStr):
+                static = "".join(v.value for v in first.values if isinstance(v, ast.Constant) and isinstance(v.value, str))
+                self.log_strings.add((*self._pos(first, node.lineno), static, func_name))
 
         # ── Ignored calls (logging, system) — matched by CALL SHAPE ──
         ignored = (func_name in self._IGNORE_METHODS if is_method
@@ -3597,7 +3719,8 @@ class UniversalQualityAnalyzer:
             'missing_keys': [], 'empty_values': [], 'mismatched_vars': [],
             'orphan_keys': set(), 'unresolved_code_keys': [], 'icu_plurals': [],
             'member_missing': [], 'member_fallback_only': [],
-            'quoted_source': [], 'data_texts': [],
+            'quoted_source': [], 'data_texts': [], 'term_mismatch': [],
+            'log_texts': [],
         }
         # source_text mode: every string literal written in the code, and every
         # prose string in the declared data files. A catalogue key that appears
@@ -3646,6 +3769,7 @@ class UniversalQualityAnalyzer:
                 print(L("hint_source_text", pct=round(100 * sentences / len(self.all_known_keys))))
 
         self.test_python_code()
+        self.test_log_texts()
         self.test_missing_keys_global()
         self.test_unresolved_code_keys()
         self.test_member_access_keys()
@@ -3653,6 +3777,7 @@ class UniversalQualityAnalyzer:
         self.test_mixed_languages()
         self.test_data_texts()
         self.test_quoted_labels()
+        self.test_term_consistency()
         self.test_orphan_keys()
         self.test_json_real_duplicates()
         self.test_icu_plural_rules()
@@ -4124,6 +4249,10 @@ class UniversalQualityAnalyzer:
                             self.exempt_counts[kind] = self.exempt_counts.get(kind, 0) + 1
                         return True
 
+                    for lineno, col, text, call in sorted(ana.log_strings):
+                        if not _suppressed(lineno) and _has_words(text):
+                            self.results['log_texts'].append({'file': str(rel), 'line': lineno, 'col': col, 'text': text, 'call': call})
+
                     seen = set()
                     for lineno, col, text in ana.ui_context_strings:
                         if _suppressed(lineno):
@@ -4586,6 +4715,30 @@ class UniversalQualityAnalyzer:
         if not high and not low:
             print(L("orphan_none"))
 
+    def test_log_texts(self):
+        """Log messages the user reads, written without a translation call.
+
+        Logging calls are text for developers by default, and the scan of the
+        code ignores them. Some programs show their log to the user - a log
+        tab, a log file next to the documents - and then a message there is
+        interface text like any label. The project lists those levels in
+        ``log_calls``; their messages are collected by the code scan and
+        reported here and in their own section of the report. Informational:
+        a project decides how far to go, so this never blocks the run.
+        """
+        print("\n" + L("an_logs"))
+        calls = _log_calls()
+        if not calls:
+            print(L("logs_off"))
+            return
+        found = self.results['log_texts']
+        if found:
+            print(L("logs_bad", n=len(found)))
+            for row in found[:20]:
+                print(f"      - {row['file']}:{row['line']} {row['call']}: {row['text'][:70]}")
+        else:
+            print(L("logs_ok", calls=", ".join(sorted(calls))))
+
     def test_data_texts(self):
         """Prose kept in DATA files, which no scan of the code can see.
 
@@ -4717,6 +4870,64 @@ class UniversalQualityAnalyzer:
                 items=", ".join(f"{r['lang']}:{r['fragment']}" for r in bad[:5])))
         else:
             print(L("quoted_ok"))
+
+    # A label is the head of a sentence when the sentence continues with one of
+    # its values right away: "Stop {reason}", "Track [where], ahead". Shorter
+    # heads made of a single word are only trusted from TERM_MIN_WORD letters:
+    # "on", "up", "di", "su" are function words with several meanings, and
+    # "su" (up) next to "su {monitor}" (on the monitor) is not an error.
+    TERM_MAX_WORDS = 3
+    TERM_MIN_WORD = 4
+    _RX_TERM_HEAD = re.compile(r"^(.+?) (?=[{\[])")
+
+    def test_term_consistency(self):
+        """One term, one translation.
+
+        With the sentence as the key, the same label often appears twice: alone
+        (an item in a list of choices, a block name) and as the head of a
+        sentence that shows its values ("Stop {reason}"). They are translated
+        at different times, often by different people, and nothing ties them
+        together: the list says "stop" and the line describing the very same
+        thing says "return". Every key is present, every placeholder matches,
+        every sentence is in the right language - no other check can see it.
+
+        A sentence is built on a label when it is that label followed by a
+        space and a placeholder or a slot right away. Then its translation
+        must contain the label's translation (case is ignored). A label that
+        translates to itself (a brand, a unit) says nothing and is skipped.
+        """
+        print("\n" + L("an_terms"))
+        if not _source_text_mode():
+            print(L("quoted_off"))
+            return
+        checked = 0
+        for lang, flat in sorted(self.flat_locales.items()):
+            for key, text in flat.items():
+                match = self._RX_TERM_HEAD.match(key)
+                if not match or not str(text).strip():
+                    continue
+                head = match.group(1).strip()
+                words = head.split()
+                if len(words) > self.TERM_MAX_WORDS or (len(words) == 1 and len(head) < self.TERM_MIN_WORD):
+                    continue
+                term = str(flat.get(head, "")).strip()
+                if not term or term.lower() == head.lower():
+                    continue
+                checked += 1
+                if term.lower() not in str(text).lower():
+                    self.results['term_mismatch'].append({
+                        'lang': lang, 'term': head, 'expected': term,
+                        'key': key[:80], 'found': str(text)[:80]})
+        bad = self.results['term_mismatch']
+        if bad:
+            print(L("terms_bad", n=len(bad)))
+            for row in bad[:20]:
+                print(f"      - {row['lang']}: «{row['term']}» -> «{row['expected']}», in «{row['found'][:50]}»")
+            self.failures.append(L(
+                "fail_terms", n=len(bad),
+                items=", ".join(f"{r['lang']}:{r['term']}" for r in bad[:5])))
+        else:
+            print(L("terms_ok", n=checked))
 
     def test_json_real_duplicates(self):
         """Find true duplicate keys at the same JSON object level."""
@@ -4892,7 +5103,9 @@ class UniversalQualityAnalyzer:
                 (L("cat_empty"), self.results['empty_values'], L("sev_high")),
                 (L("cat_missing"), self.results['missing_keys'], L("sev_high")),
                 (L("cat_quoted"), self.results['quoted_source'], L("sev_high")),
+                (L("cat_terms"), self.results['term_mismatch'], L("sev_high")),
                 (L("cat_data"), self.results['data_texts'], L("sev_high")),
+                (L("cat_logs"), self.results['log_texts'], L("sev_low")),
                 (L("cat_hardcoded") + " — high",
                  [i for i in self.results['hardcoded']
                   if (i.get('severity') or _severity_for(i.get('context', ''))) == 'high'],
@@ -4947,6 +5160,21 @@ class UniversalQualityAnalyzer:
                 for it in self.results['quoted_source']:
                     f.write(L("r_quoted_line", lang=it['lang'], frag=it['fragment'],
                               expected=it['expected'], key=it['key'].replace('`', "'")))
+                f.write("\n")
+
+            if self.results['term_mismatch']:
+                f.write(L("r_terms_h"))
+                for it in self.results['term_mismatch']:
+                    f.write(L("r_terms_line", lang=it['lang'], term=it['term'], expected=it['expected'],
+                              key=it['key'].replace('`', "'"), found=it['found']))
+                f.write("\n")
+
+            if self.results['log_texts']:
+                f.write(L("r_logs_h"))
+                for it in self.results['log_texts']:
+                    f.write(L("r_logs_line", file=it['file'], line=it['line'], call=it['call'],
+                              link="../" + it['file'].replace(chr(92), '/'),
+                              text=it['text'].replace('`', "'").replace('\n', '\\n')[:200]))
                 f.write("\n")
 
             if self.results['data_texts']:
@@ -5783,11 +6011,18 @@ _SELF_TEST_FILES_SRC = {
   "Sentence written only in the data": "Frase escrita solo en los datos",
   "covered measure": "medida cubierta",
   "covered outcome": "resultado cubierto",
-  "A truly dead key": "Una clave realmente muerta"
+  "A truly dead key": "Una clave realmente muerta",
+  "Stop": "Detener",
+  "Stop {reason}": "Volver {reason}",
+  "Track": "Seguir",
+  "Track [where], ahead": "Seguir [where], adelante",
+  "up": "arriba",
+  "up {screen}": "en {screen}"
 }""",
     ".i18n-quality.json": """{
   "key_style": "source_text",
   "ui_functions": ["HouseLabel"],
+  "log_calls": ["warning"],
   "data_texts": [
     {"glob": "data/*.json", "paths": ["title", "items.*.note", "measures.*", "measures.*#key"]},
     {"glob": "presets/*/preset.json", "paths": ["title", "items.*.note"], "catalogue": "lang/*.json", "require": ["es"]}
@@ -5800,7 +6035,14 @@ def build(ui):
     ui.setText(t("Tick 'Live control' to play"))
     ui.setText(t("Use 'Acme Pro' here"))
     ui.setText(t("This sentence is missing from the catalogue"))   # a key the catalogue lacks
+    ui.setText(t("Stop")); ui.setText(t("Stop {reason}"))
+    ui.setText(t("Track")); ui.setText(t("Track [where], ahead"))
+    ui.setText(t("up")); ui.setText(t("up {screen}"))
     note = "A loose sentence written in the code"
+    log.warning("The cache could not be written")        # a log level the user reads (log_calls): reported apart
+    log.warning(t("Save the file"))                       # translated: not reported
+    log.debug("Only for whoever develops")                # a level not listed: not looked at
+    log.warning("The map broke: %s", note)  # i18n-ignore: declared on purpose
 
 SPEC = dict(label="A registry label")                     # a registry: translated where it is shown
 ''',
@@ -5820,6 +6062,13 @@ SPEC = dict(label="A registry label")                     # a registry: translat
 }
 
 _SELF_TEST_CASES_SRC = [
+    ("log_calls_reported",
+     "a message of a logging level listed in log_calls, written without t(), is reported in its own section",
+     lambda a: [r['text'] for r in a.results['log_texts']] == ["The cache could not be written"]),
+    ("log_calls_not_ui_text",
+     "and it is not a hardcoded UI finding, nor a blocking failure",
+     lambda a: not any(i['text'] == "The cache could not be written" for i in a.results['hardcoded'])
+     and not any("The cache could not be written" in f for f in a.failures)),
     ("src_call_key_not_hardcoded",
      "a sentence inside t() is the key, not a hardcoded text",
      lambda a: not any(i['text'] == "Save the file" for i in a.results['hardcoded'])),
@@ -5857,6 +6106,19 @@ _SELF_TEST_CASES_SRC = [
     ("src_quoted_brand_ok",
      "a quoted name that translates to itself is not",
      lambda a: not any(r['fragment'] == "Acme Pro" for r in a.results['quoted_source'])),
+    ("src_term_two_translations",
+     "a label translated one way alone and another way in the sentence built on it is found",
+     lambda a: any(r['term'] == "Stop" and r['expected'] == "Detener" and r['found'] == "Volver {reason}"
+                   for r in a.results['term_mismatch'])),
+    ("src_term_consistent",
+     "a label that keeps its translation in its sentence is not",
+     lambda a: not any(r['term'] == "Track" for r in a.results['term_mismatch'])),
+    ("src_term_short_word",
+     "nor a short word with several meanings (up / on)",
+     lambda a: not any(r['term'] == "up" for r in a.results['term_mismatch'])),
+    ("src_term_blocks",
+     "and a term with two translations blocks the run",
+     lambda a: any("Stop" in m and ("translate a label" in m or "traducono" in m) for m in a.failures)),
     ("src_data_text_uncovered",
      "prose in a data file with no catalogue entry blocks",
      lambda a: sorted(r['text'] for r in a.results['data_texts'] if r['file'].startswith("data"))
@@ -5891,7 +6153,7 @@ _SELF_TEST_CASES_SRC = [
 _SELF_TEST_CASES.append(
     ("src_off_by_default",
      "without key_style nothing of the source-text checks runs",
-     lambda a: a.results['quoted_source'] == [] and a.results['data_texts'] == []
+     lambda a: a.results['quoted_source'] == [] and a.results['data_texts'] == [] and a.results['term_mismatch'] == []
      and 'catalogued' not in a.exempt_counts and 'translated_call' not in a.exempt_counts))
 
 
@@ -6187,6 +6449,17 @@ def _run_self_test() -> int:
             for key in bare:
                 if bare[key] != written[key]:
                     print(f"         {key}: without {str(bare[key])[:140]} | with {str(written[key])[:140]}")
+    total += 1
+    _own = '{\n  "_comment": "kept as written",\n\n  "key_style": "source_text",\n  "ui_functions": ["HouseLabel"]\n}\n'
+    _done = _completed_config_text(_own)
+    _ok = (_done is not None and _done.startswith(_own.rstrip()[:-1].rstrip())
+           and json.loads(_done)["ui_functions"] == ["HouseLabel"] and json.loads(_done)["key_style"] == "source_text"
+           and all(k in json.loads(_done) for k in _config_template() if not k.startswith("_"))
+           and _completed_config_text(_done) is None)
+    print(f"  [{'OK  ' if _ok else 'FAIL'}] default_config_completed  a configuration that lacks options gets them added, "
+          f"and what was written stays as it was")
+    if not _ok:
+        failed.append("default_config_completed")
     total += 1
     template_keys = {k for k in _config_template() if not k.startswith("_")}
     read_keys = set(re.findall(r'_project_config\(\)\.get\("(\w+)"', Path(__file__).read_text(encoding="utf-8")))

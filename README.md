@@ -34,6 +34,7 @@ quality budgets does so from an optional file in its own root.
 | 10 | **Self-test** — the analyzer run against a synthetic project with planted problems, one assertion per behaviour | 🧪 Meta | on demand |
 | 11 | **Source labels quoted untranslated** — with the sentence as the key, a translation that names another control by its source-language label (`Tick 'Live control'` → `Marque 'Live control'`) | ⚠️ High | yes, with `key_style: source_text` |
 | 12 | **Data texts outside the catalogue** — prose kept in data files (notes, descriptions) that no scan of the code can see | ⚠️ High | yes, with `data_texts` declared |
+| 13 | **One term, two translations** — with the sentence as the key, a label (`Stop`) and the sentence built on it (`Stop {reason}`) translate the label with different words (`Detener` / `Volver {reason}`), so the same thing has two names on screen | ⚠️ High | yes, with `key_style: source_text` |
 
 ### On the plural check
 
@@ -369,6 +370,7 @@ totals it compares against are global.
 {
   "tech_words":   ["acmecloud", "widgetdrive", "unreal"],
   "ui_functions": ["HouseLabel", "showBanner"],
+  "log_calls":    ["info", "warning", "error"],
   "exclude_dirs": ["vendor", "generated"],
   "exempt":       { "raise_arguments": false },
   "translation_kwargs":      ["msg_key"],
@@ -389,6 +391,13 @@ totals it compares against are global.
   screen. The tool knows Qt, tkinter, GTK, wxPython and Kivy; a house
   widget library goes here so the high-severity tier keeps working for
   it instead of silently switching off.
+- **`log_calls`** — logging methods whose messages the USER reads: a log
+  the program shows in a tab, a log file kept next to the documents.
+  Logging calls are ignored by default, as text for developers; the levels
+  listed here have their messages collected, and one written without a
+  translation call is reported in its own section ("Untranslated log
+  messages"). Informational: never blocking, never counted in the budgets.
+  A line marked `# i18n-ignore` is skipped. Empty by default.
 - **`exclude_dirs`** — directories to skip on top of the universal ones
   (caches, virtualenvs, build output, the test tree). Non-shipping code
   goes here: dev-only scripts, vendored copies, an archive of old
