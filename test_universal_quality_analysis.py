@@ -162,6 +162,10 @@ _L10N = {
                         "it": "   ❌ {n} frase/i costruite su un'etichetta la traducono diversamente dall'etichetta stessa:"},
     "terms_ok":       {"en": "   🟢 every label keeps its translation in the sentences built on it ({n} checked)",
                         "it": "   🟢 ogni etichetta tiene la sua traduzione nelle frasi costruite su di lei ({n} controllate)"},
+    "terms_declared": {"en": "   ℹ️ {n} sentence(s) declared as a homonym (i18n-ignore on the line that uses them): the label means something else there",
+                        "it": "   ℹ️ {n} frase/i dichiarate omonime (i18n-ignore sulla riga che le usa): li' l'etichetta vuol dire un'altra cosa"},
+    "r_terms_decl_h": {"en": "## 🔤 Homonyms declared on purpose\n> The head of these sentences is the same word as a label but means another thing (a line of a sheet, a row of a grid): the line that uses each sentence carries `# i18n-ignore`. Listed, not blocking.\n\n",
+                        "it": "## 🔤 Omonimi dichiarati apposta\n> L'inizio di queste frasi e' la stessa parola di un'etichetta ma vuol dire un'altra cosa (la riga di un foglio, la riga di una griglia): la riga che usa ogni frase porta `# i18n-ignore`. Elencati, non bloccano.\n\n"},
     "fail_terms":     {"en": "{n} sentence(s) translate a label differently from the label itself: {items}",
                         "it": "{n} frase/i traducono un'etichetta diversamente dall'etichetta stessa: {items}"},
     "fail_data":      {"en": "{n} text(s) in data files missing from the catalogue: {items}",
@@ -1581,6 +1585,28 @@ def _extract_member_keys(src: str, ext: str):
     if result is not None:
         return result
     return _extract_member_keys_regex(src, names)
+
+
+def _declared_keys(src: str, keys) -> Set[str]:
+    """The keys of *keys* that a line of *src* uses with a trailing ``i18n-ignore``.
+
+    With the sentence as the key, the marker on the line that uses a
+    sentence declares a homonym for "one term, two translations": the head
+    of that sentence is the same word as a label but means another thing
+    there (Italian «riga» is a ruled line of a sheet, ``line``, and a row of
+    a grid, ``riga {n}`` -> ``row {n}``). No tool can tell the two senses
+    apart; whoever writes the code can, and says so where the sentence is.
+
+    A line counts when it carries the marker and the key written between
+    quotes (or backticks), in any language the analyzer reads: the same
+    test for an AST-read Python file and a regex-read one. A key written
+    with escapes is not found that way and stays a finding — when in doubt,
+    the check still blocks."""
+    marked = [line for line in src.splitlines() if 'i18n-ignore' in line]
+    if not marked:
+        return set()
+    return {key for key in keys
+            if any(f'"{key}"' in line or f"'{key}'" in line or f"`{key}`" in line for line in marked)}
 
 
 def _extract_keys(src: str, ext: str) -> Tuple[Set[str], Set[str]]:
@@ -3719,7 +3745,7 @@ class UniversalQualityAnalyzer:
             'missing_keys': [], 'empty_values': [], 'mismatched_vars': [],
             'orphan_keys': set(), 'unresolved_code_keys': [], 'icu_plurals': [],
             'member_missing': [], 'member_fallback_only': [],
-            'quoted_source': [], 'data_texts': [], 'term_mismatch': [],
+            'quoted_source': [], 'data_texts': [], 'term_mismatch': [], 'term_declared': [],
             'log_texts': [],
         }
         # source_text mode: every string literal written in the code, and every
@@ -3734,6 +3760,9 @@ class UniversalQualityAnalyzer:
         self.all_known_keys: Set[str] = set()
         self.all_used_code_keys: Set[str] = set()
         self.all_t_call_keys: Set[str] = set()
+        # Sentences used on a line marked i18n-ignore (`_declared_keys`): a homonym
+        # declared for "one term, two translations".
+        self.term_declared_keys: Set[str] = set()
         # Letture t.chiave: chiave, file, riga e se c'e' un fallback.
         self.member_key_uses = []
         self.all_dynamic_prefixes: Set[str] = set()
@@ -4154,6 +4183,7 @@ class UniversalQualityAnalyzer:
                         _keys, _prefixes = _extract_keys(_src, ext)
                         self.all_used_code_keys.update(_keys)
                         self.all_t_call_keys.update(_keys)
+                        self.term_declared_keys |= _declared_keys(_src, _keys)
                         self.all_dynamic_prefixes.update(_prefixes)
                         _rel = str(fpath.relative_to(PROJECT_ROOT))
                         # Catalogo letto come oggetto (t.chiave): tenuto a
@@ -4217,6 +4247,7 @@ class UniversalQualityAnalyzer:
                     ana.visit(tree)
                     self.all_used_code_keys.update(ana.used_translation_keys)
                     self.all_t_call_keys.update(ana.t_call_keys)
+                    self.term_declared_keys |= _declared_keys(src, ana.t_call_keys)
                     self.all_dynamic_prefixes.update(ana.dynamic_key_prefixes)
                     if _source_text_mode():
                         self.all_source_literals.update(text_ for _l, _c, text_ in ana.hardcoded_strings)
@@ -4915,9 +4946,16 @@ class UniversalQualityAnalyzer:
                     continue
                 checked += 1
                 if term.lower() not in str(text).lower():
-                    self.results['term_mismatch'].append({
+                    # (a homonym declared where the sentence is used - `_declared_keys`: listed, not a finding)
+                    where = 'term_declared' if key in self.term_declared_keys else 'term_mismatch'
+                    self.results[where].append({
                         'lang': lang, 'term': head, 'expected': term,
                         'key': key[:80], 'found': str(text)[:80]})
+        declared = self.results['term_declared']
+        if declared:
+            print(L("terms_declared", n=len(declared)))
+            for row in declared[:20]:
+                print(f"      - {row['lang']}: «{row['term']}» -> «{row['expected']}», in «{row['found'][:50]}»")
         bad = self.results['term_mismatch']
         if bad:
             print(L("terms_bad", n=len(bad)))
@@ -5165,6 +5203,13 @@ class UniversalQualityAnalyzer:
             if self.results['term_mismatch']:
                 f.write(L("r_terms_h"))
                 for it in self.results['term_mismatch']:
+                    f.write(L("r_terms_line", lang=it['lang'], term=it['term'], expected=it['expected'],
+                              key=it['key'].replace('`', "'"), found=it['found']))
+                f.write("\n")
+
+            if self.results['term_declared']:
+                f.write(L("r_terms_decl_h"))
+                for it in self.results['term_declared']:
                     f.write(L("r_terms_line", lang=it['lang'], term=it['term'], expected=it['expected'],
                               key=it['key'].replace('`', "'"), found=it['found']))
                 f.write("\n")
@@ -6017,7 +6062,9 @@ _SELF_TEST_FILES_SRC = {
   "Track": "Seguir",
   "Track [where], ahead": "Seguir [where], adelante",
   "up": "arriba",
-  "up {screen}": "en {screen}"
+  "up {screen}": "en {screen}",
+  "Bank": "Banco",
+  "Bank {name}": "Orilla {name}"
 }""",
     ".i18n-quality.json": """{
   "key_style": "source_text",
@@ -6038,6 +6085,7 @@ def build(ui):
     ui.setText(t("Stop")); ui.setText(t("Stop {reason}"))
     ui.setText(t("Track")); ui.setText(t("Track [where], ahead"))
     ui.setText(t("up")); ui.setText(t("up {screen}"))
+    ui.setText(t("Bank")); ui.setText(t("Bank {name}"))  # i18n-ignore: here a bank is the side of a river
     note = "A loose sentence written in the code"
     log.warning("The cache could not be written")        # a log level the user reads (log_calls): reported apart
     log.warning(t("Save the file"))                       # translated: not reported
@@ -6116,6 +6164,10 @@ _SELF_TEST_CASES_SRC = [
     ("src_term_short_word",
      "nor a short word with several meanings (up / on)",
      lambda a: not any(r['term'] == "up" for r in a.results['term_mismatch'])),
+    ("src_term_homonym_declared",
+     "a homonym declared on the line that uses the sentence (i18n-ignore) is listed, not a finding",
+     lambda a: not any(r['term'] == "Bank" for r in a.results['term_mismatch'])
+     and any(r['term'] == "Bank" and r['found'] == "Orilla {name}" for r in a.results['term_declared'])),
     ("src_term_blocks",
      "and a term with two translations blocks the run",
      lambda a: any("Stop" in m and ("translate a label" in m or "traducono" in m) for m in a.failures)),
@@ -6154,6 +6206,7 @@ _SELF_TEST_CASES.append(
     ("src_off_by_default",
      "without key_style nothing of the source-text checks runs",
      lambda a: a.results['quoted_source'] == [] and a.results['data_texts'] == [] and a.results['term_mismatch'] == []
+     and a.results['term_declared'] == []
      and 'catalogued' not in a.exempt_counts and 'translated_call' not in a.exempt_counts))
 
 

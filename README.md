@@ -34,7 +34,7 @@ quality budgets does so from an optional file in its own root.
 | 10 | **Self-test** — the analyzer run against a synthetic project with planted problems, one assertion per behaviour | 🧪 Meta | on demand |
 | 11 | **Source labels quoted untranslated** — with the sentence as the key, a translation that names another control by its source-language label (`Tick 'Live control'` → `Marque 'Live control'`) | ⚠️ High | yes, with `key_style: source_text` |
 | 12 | **Data texts outside the catalogue** — prose kept in data files (notes, descriptions) that no scan of the code can see | ⚠️ High | yes, with `data_texts` declared |
-| 13 | **One term, two translations** — with the sentence as the key, a label (`Stop`) and the sentence built on it (`Stop {reason}`) translate the label with different words (`Detener` / `Volver {reason}`), so the same thing has two names on screen | ⚠️ High | yes, with `key_style: source_text` |
+| 13 | **One term, two translations** — with the sentence as the key, a label (`Stop`) and the sentence built on it (`Stop {reason}`) translate the label with different words (`Detener` / `Volver {reason}`), so the same thing has two names on screen. A real homonym is declared with `# i18n-ignore` on the line that uses the sentence, and listed apart | ⚠️ High | yes, with `key_style: source_text` |
 
 ### On the plural check
 
@@ -503,7 +503,7 @@ and asserts each one:
   [OK  ] function_not_ignored   a string argument to a FUNCTION named get() still is
   [OK  ] vocab_loaded           the project's own tech_words reach the neutral vocabulary
   …
-🟢 Self-test passed (182 cases).
+🟢 Self-test passed (190 cases).
 ```
 
 Three scenarios run, not one: a JSON/Python project, a JavaScript one
@@ -559,6 +559,24 @@ splash_label.setText("SaveSync")   # i18n-ignore
 ```
 
 Declared exceptions instead of permanently tolerated noise.
+
+The same marker on the line that **uses a sentence** declares a homonym for
+"one term, two translations" (with `key_style: source_text`). Sometimes the
+head of a sentence is the same word as a label but means another thing: in
+Italian `riga` is a ruled line of a sheet (`line`) and a row of a grid, so
+`riga {n}` rightly reads `row {n}`. No analyzer can tell the two senses
+apart; whoever writes the code can, and says so where the sentence is:
+
+```python
+row_part = t("riga {n}").format(n=r0)   # i18n-ignore: here a riga is a row of the grid
+```
+
+A line counts when it carries the marker and the sentence written between
+quotes (or backticks), in every language the analyzer reads. Declared
+sentences are not hidden: they are printed and get their own section of the
+report ("Homonyms declared on purpose"), not blocking. A sentence written
+with escapes is not recognised on its line and stays a finding — when in
+doubt, the check still blocks.
 
 ## Tool language & language packs
 
